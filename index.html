@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sealink - Study & Movie Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Sealink</h1>
+</header>
+
+<!-- LOGIN / SIGNUP BOX -->
+<div class="auth-box">
+  <h2>Welcome to Sealink</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="signup()">Sign Up</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- MAIN CONTENT (HIDDEN UNTIL LOGIN) -->
+<div id="mainContent" style="display:none;">
+
+  <!-- AI Study Box -->
+  <button class="ai-toggle" onclick="toggleAI()">Study AI</button>
+  <div class="ai-box" id="aiBox">
+    <div class="ai-header">Study Assistant <span onclick="toggleAI()">✖</span></div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-input">
+      <input type="text" id="aiInput" placeholder="Ask what you find hard...">
+      <button onclick="askAI()">Send</button>
+    </div>
+  </div>
+
+  <!-- Quiz Box -->
+  <button class="quiz-toggle" onclick="toggleQuiz()">Take Quiz</button>
+  <div class="quiz-box" id="quizBox">
+    <div class="quiz-header">
+      <h3>Study Quiz</h3>
+      <span onclick="toggleQuiz()">✖</span>
+    </div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <button onclick="nextQuestion()" id="nextBtn" style="display:none;">Next Question</button>
+    <div id="quizResult"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
